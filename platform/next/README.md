@@ -13,6 +13,7 @@ This directory contains source changes dated 2026-10-13. Their result ships in t
 | 0020, hardware/libaudio | 5.1 primary output encoded as an AC-3 bitstream on HDMI, for TVs that only accept stereo LPCM but pass Dolby to an optical soundbar. See [audio-ac3](audio-ac3/README.md) |
 | 0021, product/stremio | Convert Stremio's millisecond audio/subtitle delay to mpv seconds; a 100 ms tweak no longer freezes the picture |
 | 0022, product (after 0021) | `nuc-media-watch` (HDMI audio ELD watchdog, started after boot) and optional NuvioTV support: HDR adapter `libplayer-nuvio.so`, its coupling script `nuc-nuvio-hdr` and the opt-in `stremiobox-nuvio-setup`. See the [Nuvio guide](../../docs/nuvio.md) |
+| 0024, external/stagefright-plugins | [Request 8 MiB for HEVC input](0024-codec-hevc-input-size.patch) so large frames fit in a single buffer. Use `--hevc-input-buffer` during preparation. This separate [build and test candidate](../../tools/hevc/README.md) is outside the published images. |
 
 0020–0022 (dated 2026-10-20/22) ship in the **r8** and **r9** images as verified repacks (see [r8 changes](../../releases/r8-changes.json) and [r9 changes](../../releases/r9-changes.json)); they are not yet part of `inputs.json` or a full source build. [audio-ac3](audio-ac3/README.md) has the reproducible HAL build, the boot overlay used on the development NUC and the verification record.
 

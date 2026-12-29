@@ -57,6 +57,8 @@ python3 "$STREMIOBOX_REPO/tools/prepare_platform.py" \
 
 The helper validates all exported project revisions and patch hashes, rejects local changes in projects being patched, checks the APK, applies ports in order and copies the product to `device/local/nuc10_tv`. It rolls back its own patch applications if preparation fails. It does not resync repositories, install host packages or erase disks.
 
+To test the [HEVC input buffer candidate](../tools/hevc/README.md), add `--hevc-input-buffer` to the preview and apply commands above. This adds port 0024 after the two published codec ports. It leaves the original input lock and the default build unchanged. The linked guide also covers building the service on its own and repacking an r9 image.
+
 ## Additional pinned inputs
 
 [input-lock.json](../platform/input-lock.json) records SOF 2025.12.2, installer assets and public firmware/ID data. Fetch and verify them before building, preserving their notices. Their upstream integration and vendor layout must match the target; the public preparation helper does not download or wire these host/vendor inputs automatically.

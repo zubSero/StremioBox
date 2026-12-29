@@ -16,6 +16,11 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_SHA256 = '3a9f86646ba18f4f11073dfbb01e10b1d4019e78d89ba58ec3de79f36f6cfc8c'
+HEVC_PROJECT = 'external/stagefright-plugins'
+HEVC_PATCH = 'platform/next/0024-codec-hevc-input-size.patch'
+HEVC_SHA256 = '35dfa8ec9af657a715e725ecaec9a0389e7c3b38e4191108602cc8571cec04f2'
+HEVC_BASE = ('platform/patches/0002-codec-native-p010.patch',
+             'platform/patches/0016-codec-ahwb-buffer-identity.patch')
 
 
 def sha256(path: Path) -> str:
@@ -37,9 +42,19 @@ def within(root: Path, relative: str) -> Path:
     return target
 
 
+def hevc_port(ports: list[dict], public_root: Path = ROOT) -> dict:
+    """Keep 0024 independent of the store candidate and the published input lock."""
+    base = tuple(p['patch'] for p in ports if p['repository'] == HEVC_PROJECT)
+    if base != HEVC_BASE:
+        raise ValueError('HEVC candidate requires the original 0002 and 0016 codec ports in order')
+    if sha256(within(public_root, HEVC_PATCH)) != HEVC_SHA256:
+        raise ValueError('HEVC candidate patch checksum mismatch')
+    return {'repository': HEVC_PROJECT, 'patch': HEVC_PATCH, 'sha256': HEVC_SHA256}
+
+
 def prepare(source: Path, apk: Path, apply: bool = False, public_root: Path = ROOT,
             expected_app_hash: str = APP_SHA256, *, next_release: bool = False,
-            store_apks: Path | None = None) -> None:
+            store_apks: Path | None = None, hevc_input_buffer: bool = False) -> None:
     source = source.resolve()
     if not (source / 'build/envsetup.sh').is_file():
         raise ValueError('Source is not an Android checkout with build/envsetup.sh')
@@ -65,6 +80,8 @@ def prepare(source: Path, apk: Path, apply: bool = False, public_root: Path = RO
             store_inputs.append((path, spec))
     elif store_apks is not None:
         raise ValueError('--store-apks requires --next-release')
+    if hevc_input_buffer:
+        ports.append(hevc_port(ports, public_root))
     manifest_path = public_root / 'platform/manifest.xml'
     if sha256(manifest_path) != lock['manifest_sha256']:
         raise ValueError('Pinned manifest hash mismatch')
@@ -144,12 +161,15 @@ def main() -> int:
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--stremio-apk', required=True, type=Path)
     parser.add_argument('--apply', action='store_true')
+    parser.add_argument('--hevc-input-buffer', action='store_true',
+                        help='Include the HEVC-only 8 MiB input buffer candidate (0024)')
     parser.add_argument('--next-release', action='store_true', help='Include the unpublished standby/store candidate')
     parser.add_argument('--store-apks', type=Path, help='Directory containing pinned Flicky.apk and AuroraStore.apk')
     args = parser.parse_args()
     try:
         prepare(args.source, args.stremio_apk, args.apply,
-                next_release=args.next_release, store_apks=args.store_apks)
+                next_release=args.next_release, store_apks=args.store_apks,
+                hevc_input_buffer=args.hevc_input_buffer)
     except (OSError, ValueError, KeyError, StopIteration, subprocess.CalledProcessError) as error:
         print(f'Preparation failed: {error}', file=sys.stderr)
         return 1

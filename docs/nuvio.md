@@ -42,6 +42,10 @@ Why these settings: Nuvio's default ExoPlayer engine cannot display 4K 10-bit HD
 
 Addons such as Torrentio or Comet that you configured with a debrid key keep using it. To connect TorBox directly (cloud library, cache checks), open Nuvio **Settings → Integrations → Connected Services → Torbox** and approve the code at `tor.box/link` on your phone.
 
+## Repeatable horizontal stripes in 4K HEVC
+
+If a band of corrupted pixels returns at the same time after seeking, a compressed picture may be larger than the input buffer. This was reproduced on the NUC10i5FNH with direct hardware decoding. Selecting software decoding in mpv can avoid this path, but sustained 4K playback may stutter. The [HEVC candidate and test results](../tools/hevc/README.md) cover the proposed system fix. The r9 download remains unchanged.
+
 ## Limits
 
 - **New Nuvio versions:** the adapter wraps Nuvio's native player library. A Nuvio update that changes it is detected by checksum and left alone: playback works, but in SDR, and `logcat -s nuvio-hdr` shows `not reviewed`. Updates to the reviewed list arrive with StremioBox releases.

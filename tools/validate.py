@@ -15,6 +15,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 from download import validate_manifest
+from prepare_platform import hevc_port
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -94,7 +95,7 @@ def main() -> int:
             raise ValueError('Every source project must use a pinned commit')
     if len(lock['source_ports']) != 17:
         raise ValueError('Expected 17 source ports for r5')
-    for entry in lock['source_ports']:
+    for entry in [*lock['source_ports'], hevc_port(lock['source_ports'], ROOT)]:
         patch = ROOT / entry['patch']
         if hashlib.sha256(patch.read_bytes()).hexdigest() != entry['sha256']:
             raise ValueError(f'Patch hash mismatch: {patch.name}')
@@ -169,7 +170,7 @@ def main() -> int:
             page.feed(content)
             for link in page.links:
                 relative_link(path, link, page.ids)
-    print(f'Validated {len(files)} public files, 17 published ports plus the next-release candidate, '
+    print(f'Validated {len(files)} public files, 17 published ports plus the store and HEVC candidates, '
           f'{len(projects)} pinned projects, release and local links.')
     return 0
 

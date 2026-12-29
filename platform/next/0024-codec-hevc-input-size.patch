@@ -1,0 +1,25 @@
+--- a/codec2/C2FFMPEGVideoDecodeInterface.h
++++ b/codec2/C2FFMPEGVideoDecodeInterface.h
+@@ -54,6 +54,7 @@
+ private:
+     std::shared_ptr<C2StreamPictureSizeInfo::output> mSize;
+     std::shared_ptr<C2StreamProfileLevelInfo::input> mProfileLevel;
++    std::shared_ptr<C2StreamMaxBufferSizeInfo::input> mInputMaxBufSize;
+     std::shared_ptr<C2StreamColorInfo::output> mColorInfo;
+     std::shared_ptr<C2StreamPixelFormatInfo::output> mPixelFormat;
+     std::shared_ptr<C2StreamRawCodecDataInfo::input> mRawCodecData;
+--- a/codec2/C2FFMPEGVideoDecodeInterface.cpp
++++ b/codec2/C2FFMPEGVideoDecodeInterface.cpp
+@@ -119,4 +119,12 @@
+     else if (strcasecmp(componentInfo->mediaType, MEDIA_MIMETYPE_VIDEO_HEVC) == 0) {
++        // CCodec defaults to 1 MiB. Keep large UHD access units in one input
++        // buffer so FFmpeg does not queue each fragment as a complete picture.
++        constexpr uint32_t kHevcInputBytes = 8u * 1024u * 1024u;
++        addParameter(
++                DefineParam(mInputMaxBufSize, C2_PARAMKEY_INPUT_MAX_BUFFER_SIZE)
++                .withConstValue(new C2StreamMaxBufferSizeInfo::input(0u, kHevcInputBytes))
++                .build());
++
+         addParameter(
+                 DefineParam(mActualOutputDelay, C2_PARAMKEY_OUTPUT_DELAY)
+                 .withDefault(new C2PortActualDelayTuning::output(8u))

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import prepare_platform
@@ -118,6 +119,70 @@ class PreparationTests(unittest.TestCase):
         run(self.project, 'commit', '-qm', 'A different source revision')
         with self.assertRaises(ValueError):
             self.prepare(apply=True)
+        self.assertFalse(self.destination.exists())
+
+    def hevc_fixture(self):
+        # A two-port project exercises the regular rollback path for a third port.
+        original = self.lock['source_ports'][0]
+        second = self.public / 'platform/patches/0016.patch'
+        second.write_bytes(b'--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-after\n+base\n')
+        self.lock['source_ports'].append({
+            'repository': original['repository'], 'patch': second.relative_to(self.public).as_posix(),
+            'sha256': prepare_platform.sha256(second)})
+        self.save_lock()
+        fix = self.public / prepare_platform.HEVC_PATCH
+        fix.parent.mkdir()
+        fix.write_bytes(b'--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-base\n+hevc\n')
+        patcher = mock.patch.multiple(
+            prepare_platform, HEVC_PROJECT=original['repository'],
+            HEVC_BASE=tuple(port['patch'] for port in self.lock['source_ports']),
+            HEVC_SHA256=prepare_platform.sha256(fix))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return fix
+
+    def prepare_hevc(self, apply=True):
+        prepare_platform.prepare(self.source, self.apk, apply, self.public, self.app_hash,
+                                 hevc_input_buffer=True)
+
+    def test_hevc_opt_in_is_independent_of_stores(self):
+        self.hevc_fixture()
+        saved = (self.public / 'platform/input-lock.json').read_bytes()
+        self.prepare_hevc(apply=False)
+        self.assertEqual(self.file.read_bytes(), b'before\n')
+        self.assertFalse(self.destination.exists())
+        self.prepare_hevc()
+        self.assertEqual(self.file.read_bytes(), b'hevc\n')
+        self.assertEqual((self.public / 'platform/input-lock.json').read_bytes(), saved)
+        self.assertFalse((self.destination / 'stremiobox/store-assets').exists())
+
+    def test_default_does_not_apply_hevc(self):
+        self.hevc_fixture()
+        self.prepare(apply=True)
+        self.assertEqual(self.file.read_bytes(), b'base\n')
+
+    def test_hevc_bad_patch_or_reordered_base_leaves_checkout_clean(self):
+        fix = self.hevc_fixture()
+        self.lock['source_ports'].reverse()
+        self.save_lock()
+        with self.assertRaisesRegex(ValueError, 'in order'):
+            self.prepare_hevc()
+        self.lock['source_ports'].reverse()
+        self.save_lock()
+        fix.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
+            self.prepare_hevc()
+        self.assertEqual(run(self.project, 'status', '--porcelain'), '')
+        self.assertFalse(self.destination.exists())
+
+    def test_hevc_conflict_rolls_back_both_prior_patches(self):
+        fix = self.hevc_fixture()
+        fix.write_bytes(fix.read_bytes().replace(b'-base', b'-conflict'))
+        with mock.patch.object(prepare_platform, 'HEVC_SHA256', prepare_platform.sha256(fix)):
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.prepare_hevc()
+        self.assertEqual(self.file.read_bytes(), b'before\n')
+        self.assertEqual(run(self.project, 'status', '--porcelain'), '')
         self.assertFalse(self.destination.exists())
 
     def candidate_fixture(self):
