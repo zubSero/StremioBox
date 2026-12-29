@@ -8,7 +8,7 @@ Nuvio is **opt-in**: nothing changes unless you install it yourself. From r8 on,
 
 | Without Nuvio | With Nuvio installed |
 | --- | --- |
-| Nothing runs; Stremio stays the default | The HDR adapter couples automatically to a reviewed Nuvio version: HDR10 output on the TV, like Stremio |
+| Stremio stays available | The HDR adapter attaches automatically to reviewed versions. HDMI output depends on the display and video. |
 | | 5.1 Dolby Digital output and the HDMI audio watchdog work for Nuvio too (they are system features) |
 | | `stremiobox-nuvio-setup` applies the recommended player settings and copies your Stremio addons |
 
@@ -20,7 +20,9 @@ Use the official release: [NuvioMedia/NuvioTV releases](https://github.com/Nuvio
 adb install app-full-x86_64-release.apk
 ```
 
-The HDR adapter was reviewed for **1.1.0-beta.7**. Other versions install and play normally but keep SDR output until their native player library has been reviewed (see [limits](#limits)).
+The r10 preview supports **1.2.0-beta.6 and 1.2.0-beta.10** with the [new HDR adapter](../platform/next/nuvio-hdr/README.md). The earlier 1.1.0-beta.7 bridge remains available on r8 through r10. The new installer checks the exact APK, native player and mpv files. Allow the media watcher about a minute while the box is awake, then start a fresh player process.
+
+In [Home 1.2](../launcher/README.md), move right to **Change app** or hold **OK** on the main tile. Pick Nuvio or another installed app and press **OK** to save. With no saved choice, Home tries Nuvio first and then Stremio.
 
 ## 2. Sign in or continue without an account
 
@@ -44,12 +46,12 @@ Addons such as Torrentio or Comet that you configured with a debrid key keep usi
 
 ## Repeatable horizontal stripes in 4K HEVC
 
-If a band of corrupted pixels returns at the same time after seeking, a compressed picture may be larger than the input buffer. This was reproduced on the NUC10i5FNH with direct hardware decoding. Selecting software decoding in mpv can avoid this path, but sustained 4K playback may stutter. The [HEVC candidate and test results](../tools/hevc/README.md) cover the proposed system fix. The r9 download remains unchanged.
+If a band of corrupted pixels returns at the same time after seeking, a compressed picture may be larger than the decoder input buffer. This was reproduced on the NUC10i5FNH with direct hardware decoding. In r10 the FFmpeg HEVC decoder requests 8 MiB by default. In the two large synthetic tests the count of frames with stripes fell from 72 of 72 to zero after the device update and reboot. The [HEVC report](../tools/hevc/README.md) includes controls and limits. Very large pictures over 8 MiB can still split. The r9 download retains the 1 MiB default.
 
 ## Limits
 
 - **New Nuvio versions:** the adapter wraps Nuvio's native player library. A Nuvio update that changes it is detected by checksum and left alone: playback works, but in SDR, and `logcat -s nuvio-hdr` shows `not reviewed`. Updates to the reviewed list arrive with StremioBox releases.
-- **HDR detection:** the NUC's hardware decoder reports BT.2020 colours without the transfer function, so the adapter treats BT.2020 video as HDR10. HLG is detected when mpv reports it. Dolby Vision streams play their HDR10 base layer.
+- **HDR detection** on Nuvio 1.2 uses explicit PQ or HLG metadata. If MediaCodec loses it, the adapter checks the source transfer at decoder open. BT.2020 alone can also describe SDR. The adapter restores the window and player settings on return to SDR. Dolby Vision enhancement data is outside the tested path.
 - **Switching on HDR** recreates mpv's video output once at the start of a video (a brief black frame).
 - ExoPlayer in Nuvio remains unusable for 4K 10-bit video on this hardware.
 

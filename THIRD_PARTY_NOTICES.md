@@ -34,7 +34,13 @@ Aurora Store (AuroraOSS) and Flicky (mlm-games) retain **GPL-3.0-or-later** term
 
 StremioBox does not include or redistribute [NuvioTV](https://github.com/NuvioMedia/NuvioTV) (GPL-3.0, NuvioMedia). The image only contains an independent adapter (`libplayer-nuvio.so`, Apache-2.0, source in patch 0022) that forwards calls to the user-installed app's own player library, plus scripts that configure an installed copy. NuvioTV and its bundled libmpv/FFmpeg keep their own licenses.
 
-## AC-3 audio HAL (r8, r9)
+## HEVC and Nuvio changes in r10
+
+The rebuilt FFmpeg Codec2 service uses the pinned Android stagefright-plugins tree and ports 0002, 0016 and 0024. The [build guide](tools/hevc/README.md) covers the exact compiler, inputs and shared libraries. The r10 release includes the patched plugin source with its upstream license and the matching external FFmpeg source. The audio HAL uses its own separate FFmpeg source archive as described below.
+
+The [NuvioTV 1.2 adapter](platform/next/nuvio-hdr/README.md) and its installer use Apache-2.0. Users install the NuvioTV app separately. NuvioTV, its player and personal configurations are excluded from the image and release bundles.
+
+## AC-3 audio HAL (r8 through r10)
 
 The primary audio HAL from r8 on (`/vendor/lib/hw/audio.primary.x86.so`) combines the android-generic `hardware/libaudio` HAL (Apache-2.0) with patch 0020 and a static, AC-3-encoder-only build of **FFmpeg n8.1** (libavcodec/libavutil), configured without `--enable-gpl` and therefore under **LGPL-2.1-or-later**. [`build.sh`](platform/next/audio-ac3/build.sh) pins every source and rebuilds the library from them, so the FFmpeg part can be modified and relinked. The exact FFmpeg source archive (`ffmpeg-n8.1-9047fa1b.tar.gz`) is attached to the [r8](https://github.com/zubSero/StremioBox/releases/tag/r8) and [r9](https://github.com/zubSero/StremioBox/releases/tag/r9) releases. Dolby and Dolby Digital are trademarks of Dolby Laboratories; StremioBox is not affiliated with or certified by Dolby.
 

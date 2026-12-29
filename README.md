@@ -15,6 +15,8 @@
 
 </div>
 
+**[Try the r10 preview](https://github.com/zubSero/StremioBox/releases/tag/r10)** for the fix for horizontal stripes in 4K HEVC, Home 1.2 with a choice of main app, Nuvio 1.2 beta 10 HDR support and automatic standby. The [r10 download helper](https://github.com/zubSero/StremioBox/releases/download/r10/StremioBox-r10-native-download.zip) fetches this preview. The standard download stays on r9.
+
 ---
 
 StremioBox is a free system you put on an **Intel NUC** (a palm-sized PC). Plug it into your TV, pick up the remote, and it starts straight into a simple home screen with **Stremio** — no desktop, no setup wizard full of accounts, no ads.

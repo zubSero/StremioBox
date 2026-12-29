@@ -1,0 +1,4 @@
+release r10
+image StremioBox-Android16-r10-nuc10_tv.iso 2886205440 cb12af1f0101af42bc7e6db14c2e4173bd340e98369bc2359df8343fd1d10727
+part StremioBox-Android16-r10-nuc10_tv.iso.001 1610612736 ce4121360a6532dffb1ebf79be74a909c3fe5bd17f8f1815e2e716d35b2e0a67
+part StremioBox-Android16-r10-nuc10_tv.iso.002 1275592704 0b8401bb618f4444eade632f44ceb4d1cb9ee815395f8d71a0995db320b2f16a

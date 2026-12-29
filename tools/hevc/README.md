@@ -1,6 +1,6 @@
 # HEVC input buffers on StremioBox
 
-[Build guide](../../docs/building.md) · [Candidate patch](../../platform/next/0024-codec-hevc-input-size.patch) · [Device checks](#check-an-idle-test-box)
+[Build guide](../../docs/building.md) · [r10 patch](../../platform/next/0024-codec-hevc-input-size.patch) · [Device checks](#check-an-idle-test-box)
 
 ## Why a stripe reappears after a seek
 
@@ -22,9 +22,27 @@ The standalone synthetic tests use local moving patterns without Dolby Vision. E
 | 1,746,074 bytes | 36 | 0 | 36 |
 | 2,284,845 bytes | 36 | 0 | 36 |
 
-These tests establish the effect of supplying complete pictures. A rebuilt service still needs a run in `patched` mode, playback with audio and subtitles, repeated seeking, memory checks and a reboot test. The published r9 image retains its original decoder.
+## Verified r10 decoder
 
-## Build the service and stage an image delta
+After installing the rebuilt service on the existing NUC and rebooting, the two large patterns produced zero striped frames out of 72 at the new default. The smaller control stayed clean. Forcing 1 MiB chunks reproduced all 72 affected frames. All nine pattern and mode combinations passed. Both HD and UHD HEVC received 8 MiB. A 12 MiB request was honoured and AVC retained 1 MiB. The [device record](../../releases/r10-hardware-validation.json) includes the before and after counts. Full episodes with audio, subtitles and repeated seeks need separate checks.
+
+## Standalone Linux build
+
+This is the path used for the r10 release service. It fetches 19 pinned projects or project subsets and one verified AIDL source. It builds the host HIDL generator, generates interfaces and compiles the service with Android Clang r547379 and the platform C++ headers. It extracts link libraries from the verified r9 ISO. It checks all required symbols, registered decoder names, shared library order and the exact output hash. A repeat build in a new directory produced the same bytes.
+
+Use x86_64 Ubuntu 24.04, a new Linux working directory without spaces, Android SDK Build Tools 36.0.0 and the r9 ISO. The Linux [Build Tools archive](https://dl.google.com/android/repository/build-tools_r36_linux.zip) has SHA-256 `5d9ac77fb6ff43d9da518a337b4fcf8f9097113df531d99ccefe80ef7ce8250b`. Keep the unpacked `aidl` executable beside its libraries. If extracting the ZIP directly, point `--aidl` at `android-16/aidl`.
+
+```sh
+sudo apt-get install g++ make git bison flex libssl-dev libjsoncpp-dev \
+  android-libbase android-liblog binutils e2fsprogs erofs-utils xorriso curl libxml2 python3
+python3 tools/hevc/standalone.py --work "$WORK" --base-iso "$BASE" \
+  --aidl "$ANDROID_SDK_ROOT/build-tools/36.0.0/aidl"
+sha256sum "$WORK/stage/android.hardware.media.c2-ffmpeg-service"
+```
+
+Expected SHA-256 is `cfb58b2606184d6ef63f408f8099107461142b7cde8c331847d7ccf2729c2c55`. Use `--host-root` to point to a directory of extracted Ubuntu packages when their Android and JSON libraries are installed separately. Follow the [six-file repack instructions](../../docs/building.md#reproduce-r10-from-r9) for the complete image. The single-service `stage/changes.json` is for isolated decoder tests.
+
+## Alternative Android tree build
 
 Prepare the locked tree and dependencies using the [Android build instructions](../../docs/building.md). Include `--hevc-input-buffer` in both the preview and apply commands. The helper adds 0024 after 0002 and 0016 and preserves the published lock. No store inputs are needed for this option. Use LF source files.
 
@@ -36,18 +54,7 @@ python3 tools/hevc/build_service.py --source "$ANDROID_BUILD_TOP" \
     --out-dir "$OUT_DIR" --stage "$STAGE"
 ```
 
-The service build uses `lunch lineage_nuc10_tv bp4a userdebug` and `m -j4 android.hardware.media.c2-ffmpeg-service`. The stage contains the service and a proposed single-file change against r9. The original service SHA-256 is `cc15b3d9cc1126ca6d68cce4d12f5c5c7ff40c39ce5ee45b8c832f2d255235a6`. The r9 repack path preserves the existing HDMI and app changes. Use a new output directory and the Linux prerequisites in the [image repack guide](../../docs/building.md#reproduce-the-english-home-delta-from-r5).
-
-```sh
-mkdir "$IMAGE_DIR"
-sudo python3 tools/repack_image.py \
-    --base-iso "$R9_DIR/StremioBox-Android16-r9-nuc10_tv.iso" \
-    --base-record releases/r9-image-verification.json \
-    --changes "$STAGE/changes.json" --inputs "$STAGE" \
-    --output "$IMAGE_DIR/StremioBox-Android16-r10-nuc10_tv.iso"
-```
-
-Review `image-verification.json` and `image-delta.json` before boot testing. A successful repack verifies only the offline file change. The candidate number in the staging record does not designate a published release.
+The service build uses `lunch lineage_nuc10_tv bp4a userdebug` and `m -j4 android.hardware.media.c2-ffmpeg-service`. Its staging directory contains a decoder-only change against r9. An in-tree build may have a different hash from the standalone build.
 
 ## Check an idle test box
 

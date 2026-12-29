@@ -1,0 +1,173 @@
+{
+  "revision": 10,
+  "device": "Intel NUC10i5FNH",
+  "scope": "Existing customized Android 16 NUC installation. Only the decoder was replaced inside the system image. The complete r10 ISO was booted separately in a virtual machine.",
+  "decoder": "c2.ffmpeg.hevc.decoder",
+  "service_before_sha256": "cc15b3d9cc1126ca6d68cce4d12f5c5c7ff40c39ce5ee45b8c832f2d255235a6",
+  "service_after_sha256": "cfb58b2606184d6ef63f408f8099107461142b7cde8c331847d7ccf2729c2c55",
+  "boot_completed": true,
+  "verified_running_service_after_reboot": true,
+  "temporary_service_mount": false,
+  "installed_packages_and_versions_preserved": true,
+  "selected_player_and_home_preferences_preserved": true,
+  "method": "Direct MediaCodec output to SurfaceTexture sampled on the GPU. Each pattern has 36 synthetic HEVC Main 10 frames. Fragmented mode deliberately splits a large picture into 1 MiB chunks.",
+  "initial_picture_bytes": {
+    "43": 918172,
+    "37": 1746074,
+    "33": 2284845
+  },
+  "original": {
+    "capacity_checks": [
+      "SIZE mime=video/hevc width=3832 height=1632 request=0 format=1048576 capacity=1048576",
+      "SIZE mime=video/hevc width=3832 height=1632 request=8388608 format=8388608 capacity=8388608",
+      "SIZE mime=video/hevc width=3832 height=1632 request=12582912 format=12582912 capacity=12582912",
+      "SIZE mime=video/hevc width=1920 height=1080 request=0 format=1048576 capacity=1048576",
+      "SIZE mime=video/avc width=1920 height=1080 request=0 format=1048576 capacity=1048576"
+    ],
+    "pattern_checks": [
+      {
+        "pattern": 43,
+        "mode": "original",
+        "input_bytes": 1048576,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 43,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 43,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "original",
+        "input_bytes": 1048576,
+        "striped_frames": 36,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 36,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "original",
+        "input_bytes": 1048576,
+        "striped_frames": 36,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 36,
+        "frames": 36
+      }
+    ]
+  },
+  "after_reboot": {
+    "capacity_checks": [
+      "SIZE mime=video/hevc width=3832 height=1632 request=0 format=8388608 capacity=8388608",
+      "SIZE mime=video/hevc width=3832 height=1632 request=8388608 format=8388608 capacity=8388608",
+      "SIZE mime=video/hevc width=3832 height=1632 request=12582912 format=12582912 capacity=12582912",
+      "SIZE mime=video/hevc width=1920 height=1080 request=0 format=8388608 capacity=8388608",
+      "SIZE mime=video/avc width=1920 height=1080 request=0 format=1048576 capacity=1048576"
+    ],
+    "pattern_checks": [
+      {
+        "pattern": 43,
+        "mode": "patched",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 43,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 43,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "patched",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 37,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 36,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "patched",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "explicit",
+        "input_bytes": 8388608,
+        "striped_frames": 0,
+        "frames": 36
+      },
+      {
+        "pattern": 33,
+        "mode": "fragmented",
+        "input_bytes": 8388608,
+        "striped_frames": 36,
+        "frames": 36
+      }
+    ]
+  },
+  "hdr_check": "NuvioTV 1.2.0-beta.10 on the existing installation. The existing adapter and the saved original player loaded together in an isolated shell process after the compatibility update.",
+  "limits": [
+    "No physical r10 USB installation",
+    "No full episode with audio, subtitles and repeated seeks on the updated service",
+    "No verification of the final HDMI HDR signal"
+  ]
+}

@@ -1,10 +1,14 @@
 {
   "schema": 1,
-  "scope": "r6 selected platform, English Home 1.1 and brand inputs; documentation/tools may evolve",
+  "scope": "Pinned platform and branding inputs with the original Home 1.1 prebuilt. The launcher source and tests target Home 1.2. The r10 inputs include signed Home 1.2, standby scripts, the native HDR adapter source and the HEVC build tools.",
   "files": {
     "docs/assets/boot-screen.png": {
       "bytes": 1068319,
       "sha256": "c41e161859f51800a7f6225095b91f415ccc8c9f796f2d3170a6e17a02277518"
+    },
+    "docs/assets/home-english-1.1.png": {
+      "bytes": 3610929,
+      "sha256": "4b4f2cb4669438151a5d88ee9ca8d30f46481ab08af795ee754ea937279d1a87"
     },
     "docs/assets/home.png": {
       "bytes": 3610929,
@@ -23,20 +27,32 @@
       "sha256": "542c0763ba2769a0a4081583705c56d38862c16a3475cf05063b9ccf260711a5"
     },
     "launcher/AndroidManifest.xml": {
-      "bytes": 1519,
-      "sha256": "bbdca0fecc2e34d8c6a3c6c5337194a66ff380176fe1871f105ff8a7390c3302"
+      "bytes": 1567,
+      "sha256": "88dc30fc26fa178d3f8454a3d0bc9b92c7ae841f3661fe5be58b5a82c8ec2a1e"
     },
     "launcher/LICENSE": {
       "bytes": 1080,
       "sha256": "3244e318c3886b53113737739178031bd339f4cf56e6bcacf8d6a094f3f5446f"
     },
     "launcher/README.md": {
-      "bytes": 1471,
-      "sha256": "9a9af42b538fa575adb64c1163e5dda24d5d7038bd911bfe01466803ac47412c"
+      "bytes": 2734,
+      "sha256": "4b3d4b2a948b7d79a30c83fc884a8771aeac314961f9f6fb798d47f171e29a2b"
     },
     "launcher/src/local/stremiobox/home/HomeActivity.java": {
-      "bytes": 8597,
-      "sha256": "95c38c91643eb56aa42dd9cbb6fdefdc307dc296078dcc3f90c863bfa2b2c239"
+      "bytes": 15583,
+      "sha256": "b40894a53df7edf73b23cfbb8bd7606a7e1dec551053cd6a5497aec84fa06d70"
+    },
+    "launcher/src/local/stremiobox/home/MainApp.java": {
+      "bytes": 856,
+      "sha256": "b1afe36017856af649a6f6a483e41b4fbea78931620ef57412304dae289a33ae"
+    },
+    "launcher/tests/MainAppTest.java": {
+      "bytes": 1951,
+      "sha256": "8e22d8161ed6ac3307ad8d17158eee89f94ed0a6005fbd7ada9107bd88b13ed1"
+    },
+    "platform/README.md": {
+      "bytes": 2596,
+      "sha256": "780dfa91845860f7ebfd6fbaf45c6d18f97868c94ed063ceee617efceb86d48c"
     },
     "platform/host/mesa-input-lock.json": {
       "bytes": 2985,
@@ -53,6 +69,38 @@
     "platform/manifest.xml": {
       "bytes": 294340,
       "sha256": "17121dc9af2df060a9d32168cc7539e02989bfdbef62b1b6cacef44dfc237166"
+    },
+    "platform/next/home/StremioBoxHome-1.2.apk": {
+      "bytes": 1692219,
+      "sha256": "ce530eb916150e5664fea509ab7309f33b5331422d1d4e06f519a404112be566"
+    },
+    "platform/next/nuvio-hdr/adapter.c": {
+      "bytes": 12905,
+      "sha256": "acb414abdd47062817b3abbd0ccb326bff270ec9352dfed052d61bcf465663c5"
+    },
+    "platform/next/nuvio-hdr/install-nuvio-hdr.sh": {
+      "bytes": 2831,
+      "sha256": "f0c8f4d311a00ffe7bed6730e8b5a03bffff064e07a09e85666d3f78a0fe3590"
+    },
+    "platform/next/nuvio-hdr/stream-transfer.c": {
+      "bytes": 4297,
+      "sha256": "628d8dadd574a1ca3f6104d411839ca368f12797734f1f599470c5bd81219d2a"
+    },
+    "platform/next/power-idle/nuc-idle-watch.sh": {
+      "bytes": 7549,
+      "sha256": "ff2e793023c2b8926d0220940a7e97760a9470cb51a6bea0c2768abce4f6b3f6"
+    },
+    "platform/next/power-idle/nuc-media-watch.sh": {
+      "bytes": 2104,
+      "sha256": "4566aea56a41bf4bd0354289fdf23b2583802b9bf223a6e9cb0574d170c4e336"
+    },
+    "platform/next/power-idle/test-idle.sh": {
+      "bytes": 1731,
+      "sha256": "ba044e5e274db2867e661e41c5e95623b49ee06afb7bbf9ad1c3cf8c566965a6"
+    },
+    "platform/next/power-idle/test-session.sh": {
+      "bytes": 856,
+      "sha256": "2becf22790091f060db3d9f98b3fd2fbada6f20a54bfbe1ac8fa4845eeeb38e9"
     },
     "platform/patches/0001-console-thread-exit-lineage23.patch": {
       "bytes": 1411,
@@ -158,6 +206,18 @@
       "bytes": 1155,
       "sha256": "07a0ac362587755c24297f93e0ee662d8190f470bd1847379f87546adcad34dc"
     },
+    "platform/product/stremio/HdrBridge.java": {
+      "bytes": 12887,
+      "sha256": "bb255f2dab7a107b1c9c12cd503e70821763b5a49c3b1938b162d7fe2629559b"
+    },
+    "platform/product/stremio/SubtitleSync.java": {
+      "bytes": 5198,
+      "sha256": "508d74828cebd765c56ce77be2ac6e927c6f57e6450cedd2fd6f17eaa106cd39"
+    },
+    "platform/product/stremio/UpdateGuard.java": {
+      "bytes": 13099,
+      "sha256": "b734e095a2d5d2da89de76168ba271682b2739ddcda8bb395f4ab54f60d63054"
+    },
     "platform/product/stremio/boot-approved.sh": {
       "bytes": 1495,
       "sha256": "421f03a1f86d54f45d7811f42f0f5cd1d4fe47e2800a0ab6fc1ffa18dcbefbfa"
@@ -165,10 +225,6 @@
     "platform/product/stremio/hdr-mpv-surface.c": {
       "bytes": 3760,
       "sha256": "1d778cbf7c1d1d6f5fb7f412050afd888df7815b248ea4b8b391025f68dc8772"
-    },
-    "platform/product/stremio/HdrBridge.java": {
-      "bytes": 12887,
-      "sha256": "bb255f2dab7a107b1c9c12cd503e70821763b5a49c3b1938b162d7fe2629559b"
     },
     "platform/product/stremio/init.nuc-stremio.rc": {
       "bytes": 570,
@@ -186,17 +242,13 @@
       "bytes": 269,
       "sha256": "608b3f55cffd5a3d40a86f1c88861dfd8d205e14241a4feaa4de66434fa1416c"
     },
-    "platform/product/stremio/SubtitleSync.java": {
-      "bytes": 5198,
-      "sha256": "508d74828cebd765c56ce77be2ac6e927c6f57e6450cedd2fd6f17eaa106cd39"
-    },
-    "platform/product/stremio/UpdateGuard.java": {
-      "bytes": 13099,
-      "sha256": "b734e095a2d5d2da89de76168ba271682b2739ddcda8bb395f4ab54f60d63054"
-    },
     "platform/product/stremiobox/Android.bp": {
       "bytes": 536,
       "sha256": "57dc0f8c54f9629dfb0d5296e3468fadaf8c2f3218f381a109af2bd7e2cdacf7"
+    },
+    "platform/product/stremiobox/LICENSE": {
+      "bytes": 1080,
+      "sha256": "3244e318c3886b53113737739178031bd339f4cf56e6bcacf8d6a094f3f5446f"
     },
     "platform/product/stremiobox/bootanimation.zip": {
       "bytes": 1068570,
@@ -218,17 +270,41 @@
       "bytes": 337,
       "sha256": "46d9b9731ff21fa793ec26ca3f167df3dca515edeef860d796b1f475d7af67e2"
     },
-    "platform/product/stremiobox/LICENSE": {
-      "bytes": 1080,
-      "sha256": "3244e318c3886b53113737739178031bd339f4cf56e6bcacf8d6a094f3f5446f"
+    "tools/hevc/BufferCheck.java": {
+      "bytes": 3807,
+      "sha256": "df216d0ad3b6f2d70f409e5c6870908abae1ac43bece2679a5948a3dc334950d"
     },
-    "platform/README.md": {
-      "bytes": 2596,
-      "sha256": "780dfa91845860f7ebfd6fbaf45c6d18f97868c94ed063ceee617efceb86d48c"
+    "tools/hevc/Metrics.java": {
+      "bytes": 2153,
+      "sha256": "0102ea4d226cb53ba989b48635a7b35e9655cafa4bfd4a725d270d1bba836bba"
     },
-    "docs/assets/home-english-1.1.png": {
-      "bytes": 3610929,
-      "sha256": "4b4f2cb4669438151a5d88ee9ca8d30f46481ab08af795ee754ea937279d1a87"
+    "tools/hevc/StripeCheck.java": {
+      "bytes": 16522,
+      "sha256": "36b9a195452d520a3be44eadf0a432297335c26afa0155ac16d617fafdb76f5a"
+    },
+    "tools/hevc/build_service.py": {
+      "bytes": 5740,
+      "sha256": "2c90be4988194ffc28c162fe7b0fae7029775da7580ffdcbe16aa0755a06c302"
+    },
+    "tools/hevc/hidl.mk": {
+      "bytes": 1218,
+      "sha256": "cff25d0e225f531fce5e5db62188a05c7feea685ce6260415696f0c333123f8b"
+    },
+    "tools/hevc/make_test.py": {
+      "bytes": 4703,
+      "sha256": "341d21201f36e5a15377fc2affd97953e6fb572a3b270f7334a5fe690545e792"
+    },
+    "tools/hevc/prepare_check.py": {
+      "bytes": 5077,
+      "sha256": "f5db8de49c518502e66fa519f550ea454417d0ebc8ae71eaff93ed1fad51a1df"
+    },
+    "tools/hevc/standalone.py": {
+      "bytes": 9215,
+      "sha256": "22b7273f3aa50c2a0780902fdc59da3502ff3f0c2b921b48d08265703556f730"
+    },
+    "tools/hevc/standalone.sh": {
+      "bytes": 5925,
+      "sha256": "7530e62897329ee9fd115167e13dfe0eb2d691dbc1489c3fdd91e4d2b844ca24"
     }
   }
 }

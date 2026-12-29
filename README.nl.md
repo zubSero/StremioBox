@@ -15,6 +15,8 @@
 
 </div>
 
+**[Probeer de r10-testversie](https://github.com/zubSero/StremioBox/releases/tag/r10)** met de oplossing voor horizontale beeldstroken bij 4K HEVC, een zelf te kiezen hoofdapp in Home 1.2, HDR voor Nuvio 1.2 bèta 10 en automatische stand-by. De [downloadhulp voor r10](https://github.com/zubSero/StremioBox/releases/download/r10/StremioBox-r10-native-download.zip) haalt deze versie op. De standaarddownload blijft r9.
+
 ---
 
 StremioBox is een gratis systeem voor een **Intel NUC** (een pc zo groot als je hand). Sluit hem aan op je tv, neem de afstandsbediening en je komt meteen op een eenvoudig startscherm met **Stremio** — geen bureaublad, geen eindeloze accounts, geen reclame.

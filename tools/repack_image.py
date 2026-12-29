@@ -29,6 +29,10 @@ def load_spec(path, base):
         assert sha(source) == change['sha256'], 'Input hash mismatch: ' + change['input']
         assert change['path'].startswith('system/') and '..' not in change['path'].split('/')
         changes.append(dict(change, source=source))
+    homes = [c for c in changes if c['path'] == 'system/product/app/StremioBoxHome/StremioBoxHome.apk']
+    if homes or 'home' in spec:
+        if len(homes) != 1 or spec.get('home', {}).get('sha256') != homes[0]['sha256']:
+            raise ValueError('The Home version record must match the declared Home APK')
     return spec, changes
 
 
@@ -149,6 +153,8 @@ def main():
                           base_iso_sha256=expected_iso['sha256'], files=files,
                           state='Offline image and complete declared delta verified; runtime tests recorded separately',
                           derivation=spec['derivation'])
+            if 'home' in spec:
+                result['home'] = spec['home']
             result['packaged_metadata'] = dict(record['packaged_metadata'], inner_system_image_sha256=sha(inner))
             delta = {'base_revision': record['revision'], 'revision': spec['revision'],
                      'changes': [{'path': c['path'], 'reason': c['reason'],

@@ -1,5 +1,13 @@
 # Release files
 
+## r10 preview
+
+Use the [r10 download helper](https://github.com/zubSero/StremioBox/releases/download/r10/StremioBox-r10-native-download.zip) or pass [r10.json](r10.json) to the PowerShell helper in this repository. For Bash, use `bash tools/download.sh --manifest releases/r10-download.txt --output downloads`. Both versions verify the two parts and the assembled ISO.
+
+The [six inputs](r10-changes.json), [actual system changes](r10-image-delta.json) and [image checks](r10-image-verification.json) describe the repack from r9. The [virtual boot test](r10-boot-validation.json) covers the ISO. The [hardware test](r10-hardware-validation.json) covers the same decoder installed on an existing NUC. See the [build guide](../docs/building.md#reproduce-r10-from-r9) for the complete image and standalone test tools.
+
+## r9 standard download
+
 `r9.json` pins the ISO filename, byte count, SHA-256 and ordered download pieces. `r9-image-verification.json` retains selected public image checks. `source-lock.json` records the selected platform, launcher and branding input bytes. `manifest-verification.json` shows how upstream's proprietary-project filter produces the exact embedded source manifest.
 
 Use the [native download ZIP](https://github.com/zubSero/StremioBox/releases/download/r9/StremioBox-r9-native-download.zip): double-click `Download-StremioBox.cmd` on Windows, or run `bash tools/download.sh --output downloads` on Linux/macOS. No Python is required. The helpers check every part and the final ISO independently. See [installation](../docs/installation.md) for offline assembly and the tested 7-Zip alternative. The older Python helper remains optional; historical release assets retain their original bytes.

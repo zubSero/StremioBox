@@ -57,7 +57,7 @@ python3 "$STREMIOBOX_REPO/tools/prepare_platform.py" \
 
 The helper validates all exported project revisions and patch hashes, rejects local changes in projects being patched, checks the APK, applies ports in order and copies the product to `device/local/nuc10_tv`. It rolls back its own patch applications if preparation fails. It does not resync repositories, install host packages or erase disks.
 
-To test the [HEVC input buffer candidate](../tools/hevc/README.md), add `--hevc-input-buffer` to the preview and apply commands above. This adds port 0024 after the two published codec ports. It leaves the original input lock and the default build unchanged. The linked guide also covers building the service on its own and repacking an r9 image.
+To test the [r10 HEVC input buffer change](../tools/hevc/README.md), add `--hevc-input-buffer` to the preview and apply commands above. This adds port 0024 after the two published codec ports. It leaves the original input lock and the default build unchanged. The linked guide also covers building the service on its own and repacking an r9 image.
 
 ## Additional pinned inputs
 
@@ -87,7 +87,7 @@ The lunch form above is the one used by the original pinned builder. This public
 
 ## Signing and reproducibility
 
-Home's current prebuilt APK is English Home 1.1, included in r6 and r7. The private Home release key is deliberately excluded. Rebuilding Home with your own key is suitable for a fork, but does not produce an in-place signature-compatible update to the official prebuilt. Android itself remains an unofficial userdebug image; there is no production verified-boot or OTA signing service here.
+The original product prebuilt is Home 1.1 for r6 through r9. The r10 input is [Home 1.2](../platform/next/home/StremioBoxHome-1.2.apk). The private Home release key is deliberately excluded. Rebuilding Home with your own key is suitable for a fork, but does not produce an in-place signature-compatible update to the official prebuilt. Android itself remains an unofficial userdebug image; there is no production verified-boot or OTA signing service here.
 
 A release source bundle contains this selected public tree and notices. It is not the old workstation backup and cannot reproduce private migration steps. The [roadmap](roadmap.md) tracks a complete clean source build, additional license inventory and installer validation. The exported/embedded manifest relationship has already been [verified](../releases/manifest-verification.json).
 
@@ -120,6 +120,44 @@ python3 "$STREMIOBOX_REPO/tools/prepare_platform.py" \
 ```
 
 Use the same build entry point and host/vendor prerequisites above. Native source compilation, fresh-data seeding and an overnight physical standby test are still required before publishing a new installation image. The existing-device boot overlay is specific to the verified development binary and is not distributed as a portable updater.
+
+## Reproduce r10 from r9
+
+The [r10 preview](https://github.com/zubSero/StremioBox/releases/tag/r10) is a verified repack. It changes four files and adds two. The [change list](../releases/r10-changes.json) pins each input. The [system comparison](../releases/r10-image-delta.json) records the resulting content and metadata.
+
+For the shortest path, extract `StremioBox-r10-image-inputs.zip` to an empty directory and set `INPUTS` to that directory. Set `BASE` to the absolute path of the verified r9 ISO and `OUTPUT` to a new directory. Use Linux with the [repack prerequisites](#reproduce-the-english-home-delta-from-r5). Run from the repository root.
+
+```sh
+mkdir "$OUTPUT"
+sudo python3 tools/repack_image.py \
+  --base-iso "$BASE" --base-record releases/r9-image-verification.json \
+  --changes releases/r10-changes.json --inputs "$INPUTS" \
+  --output "$OUTPUT/StremioBox-Android16-r10-nuc10_tv.iso"
+```
+
+The repacker verifies each input and rejects any undeclared system change. Compare the resulting delta with the published one. Filesystem timestamps and local tool versions can affect the final ISO digest. Use the published parts when you need the exact release bytes.
+
+### Build the six r10 inputs
+
+Use a fresh input directory for this path. Build the [HEVC service](../tools/hevc/README.md#standalone-linux-build) in `WORK`. Set `ANDROID_NDK_HOME` to NDK r27c. The signed Home 1.2 APK in this tree is the exact release input. The [launcher guide](../launcher/README.md) explains how to build a fork with your own key.
+
+```sh
+mkdir "$INPUTS"
+cp "$WORK/stage/android.hardware.media.c2-ffmpeg-service" "$INPUTS/"
+cp platform/next/home/StremioBoxHome-1.2.apk "$INPUTS/"
+cp platform/next/power-idle/nuc-media-watch.sh "$INPUTS/nuc-media-watch"
+cp platform/next/power-idle/nuc-idle-watch.sh "$INPUTS/nuc-idle-watch"
+cp platform/next/nuvio-hdr/install-nuvio-hdr.sh "$INPUTS/nuc-nuvio-hdr"
+(
+  cd platform/next/nuvio-hdr
+  "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/x86_64-linux-android35-clang" \
+    -shared -std=gnu11 -O2 -Wall -Wextra -Werror -fPIC -fvisibility=hidden \
+    -Wl,-z,relro,-z,now -Wl,--no-undefined -Wl,-soname,libplayer.so \
+    adapter.c stream-transfer.c -ldl -llog -landroid -lnativewindow -o "$INPUTS/libplayer-hdr12.so"
+)
+```
+
+Use absolute paths for `INPUTS` and `WORK`. Run the repack command above after staging. The [boot record](../releases/r10-boot-validation.json) covers a clean virtual guest. The [NUC record](../releases/r10-hardware-validation.json) covers the decoder on an existing installation. Physical installer, long playback and HDMI mode checks remain separate.
 
 ## Reproduce r9 from r8
 

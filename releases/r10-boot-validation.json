@@ -1,0 +1,78 @@
+{
+  "revision": 10,
+  "new_tombstones": 0,
+  "new_anr_files": 0,
+  "input_buffer_results": [
+    "SIZE mime=video/hevc width=3832 height=1632 request=0 format=8388608 capacity=8388608",
+    "SIZE mime=video/hevc width=3832 height=1632 request=8388608 format=8388608 capacity=8388608",
+    "SIZE mime=video/hevc width=3832 height=1632 request=12582912 format=12582912 capacity=12582912",
+    "SIZE mime=video/hevc width=1920 height=1080 request=0 format=8388608 capacity=8388608",
+    "SIZE mime=video/avc width=1920 height=1080 request=0 format=1048576 capacity=1048576"
+  ],
+  "idle_manager_running": true,
+  "iso_sha256": "cb12af1f0101af42bc7e6db14c2e4173bd340e98369bc2359df8343fd1d10727",
+  "mode": "Actual fresh-data UEFI live ISO boot in QEMU/KVM, no SSD attached",
+  "boot_completed": true,
+  "home_version": "1.2",
+  "home_activity_resumed": true,
+  "fingerprint_feature_reported": false,
+  "seeded_packages_sha256": {
+    "com.stremio.one": "3a9f86646ba18f4f11073dfbb01e10b1d4019e78d89ba58ec3de79f36f6cfc8c",
+    "app.flicky": "5f8bcc05480951383fa48649d908bd5d64a8b3ef71c67871734777e702ff2204",
+    "com.aurora.store": "fd9c75d90d0f4a7c132b9b4a5a2cf1992a45e03b8d8ff988b7dcfbc0db2c4d11"
+  },
+  "store_install_permission_granted": true,
+  "firstboot_markers_verified": true,
+  "virtual_sleep_wake_cycles": 3,
+  "sleep_wake_raw": {
+    "surfaceflinger_pid_unchanged": true,
+    "decoder_pid_unchanged": true,
+    "idle_manager_pid_unchanged": true
+  },
+  "test_guest_setup": "Provisioned only ephemeral guest settings to reach Home",
+  "system_files_sha256": {
+    "/system/bin/nuc-idle-watch": "ff2e793023c2b8926d0220940a7e97760a9470cb51a6bea0c2768abce4f6b3f6",
+    "/system/bin/nuc-media-watch": "4566aea56a41bf4bd0354289fdf23b2583802b9bf223a6e9cb0574d170c4e336",
+    "/system/bin/nuc-nuvio-hdr": "f0c8f4d311a00ffe7bed6730e8b5a03bffff064e07a09e85666d3f78a0fe3590",
+    "/system/bin/stremiobox-nuvio-setup": "b4158de9f3402a35f1dcb21d3debe0100e76f536d56a4aba8d396e77644f1ff1",
+    "/system/bin/surfaceflinger": "9018b3091ac52bc8ecaa603e0202092fe5af90f3351f39e9e07cfc883646c780",
+    "/system/etc/init/init.nuc-stremio.rc": "fddb430a7b78c5b992bcce487b01b759569e2acc4c7ac769ac4fb315790c9691",
+    "/system/lib64/nuc-stremio/libplayer-hdr12.so": "b63ab3b6730b0e674c46ca67b304586ad0f4736dd41929b47f0936bcae57045e",
+    "/system/lib64/nuc-stremio/libplayer-nuvio.so": "7650d17015a0e244929bd0b673825a120b574fea5d3ac0512553bc898fbfa56b",
+    "/system/lib64/nuc-stremio/libplayer.so": "149d60fc0833c8a7a29ca72730d58eeff7248037d092a5642965de7923e6a8cf",
+    "/system/product/app/StremioBoxHome/StremioBoxHome.apk": "ce530eb916150e5664fea509ab7309f33b5331422d1d4e06f519a404112be566",
+    "/vendor/bin/hw/android.hardware.media.c2-ffmpeg-service": "cfb58b2606184d6ef63f408f8099107461142b7cde8c331847d7ccf2729c2c55",
+    "/vendor/etc/audio_policy_configuration.xml": "dc535d0417d1102ec87f99a63d92910ec4e9f0be90407f12b08ad9405a47f586",
+    "/vendor/lib/hw/audio.primary.x86.so": "4b4035968775ce36ccfbdda56859ed5c045757ff7bc3f0c256d3564ec0db1f2d"
+  },
+  "audio_device": "QEMU intel-hda with hda-output (no HDMI codec)",
+  "audio_5_1_mixer_channels": 6,
+  "audio_ac3_bitstream_output": true,
+  "media_watch_service": "running",
+  "nuvio_setup_without_nuvio": "refuses: NuvioTV not installed",
+  "scope": "UEFI startup, package scan, app and store seed, Home, three virtual sleep/wake cycles, system file hashes, 5.1 AAudio stream through the AC-3 HAL; not disk installer or physical GPU/HDMI/Bluetooth/HDR testing",
+  "optional_nuvio_guest": {
+    "scope": "Second fresh boot of the same ISO, signed x86_64 APK installed locally. Tested the installed native libraries with an offscreen player harness.",
+    "version": "1.2.0-beta.10",
+    "apk_sha256": "1d0ca386e4dfb0b645c3f478c460c51f8e884430f01fe98ee2394bcd1238f005",
+    "automatic_attachment": true,
+    "original_library_backup_verified": true,
+    "adapter_sha256": "b63ab3b6730b0e674c46ca67b304586ad0f4736dd41929b47f0936bcae57045e",
+    "requested_mpv_hwdec": [
+      "no",
+      "mediacodec"
+    ],
+    "transfer_sequence": [
+      "SDR",
+      "PQ",
+      "SDR",
+      "HLG",
+      "SDR",
+      "PQ"
+    ],
+    "clip_size": "1280x720",
+    "passed_sequences": 2,
+    "detach_restored_state": true,
+    "physical_hdmi_checked": false
+  }
+}

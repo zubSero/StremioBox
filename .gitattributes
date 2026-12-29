@@ -4,6 +4,7 @@ platform/** -text
 launcher/** -text
 docs/assets/** -text
 platform/patches/*.patch -whitespace
+platform/next/*.patch -whitespace
 *.py text eol=lf
 *.sh text eol=lf
 *.patch -text

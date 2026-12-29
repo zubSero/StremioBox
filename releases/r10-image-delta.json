@@ -1,0 +1,146 @@
+{
+  "base_revision": 9,
+  "revision": 10,
+  "changes": [
+    {
+      "path": "system/vendor/bin/hw/android.hardware.media.c2-ffmpeg-service",
+      "reason": "0024 requests 8 MiB for HEVC input so large UHD access units fit in one buffer",
+      "before": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a76656e646f725f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 239496,
+        "sha256": "cc15b3d9cc1126ca6d68cce4d12f5c5c7ff40c39ce5ee45b8c832f2d255235a6"
+      },
+      "after": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a76656e646f725f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 256016,
+        "sha256": "cfb58b2606184d6ef63f408f8099107461142b7cde8c331847d7ccf2729c2c55"
+      }
+    },
+    {
+      "path": "system/product/app/StremioBoxHome/StremioBoxHome.apk",
+      "reason": "Home 1.2 remembers the main app selected with the remote",
+      "before": {
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 1684027,
+        "sha256": "088d354170bb5029dfcde96047115f8881893c47831379d7a398e9efb599d6ec"
+      },
+      "after": {
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 1692219,
+        "sha256": "ce530eb916150e5664fea509ab7309f33b5331422d1d4e06f519a404112be566"
+      }
+    },
+    {
+      "path": "system/bin/nuc-media-watch",
+      "reason": "Guard HDMI recovery while asleep and supervise the idle manager",
+      "before": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 1670,
+        "sha256": "451db67f903bc1513cef27d27105be9ab1458127016d854ca107d6a51e71c0fa"
+      },
+      "after": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 2104,
+        "sha256": "4566aea56a41bf4bd0354289fdf23b2583802b9bf223a6e9cb0574d170c4e336"
+      }
+    },
+    {
+      "path": "system/bin/nuc-nuvio-hdr",
+      "reason": "Select the matching adapter for reviewed Nuvio player builds",
+      "before": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 1739,
+        "sha256": "f0e14d1b6e6c3b2414924f983ea62a1a371b3e08094fdd771f60e921cd821527"
+      },
+      "after": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 2831,
+        "sha256": "f0c8f4d311a00ffe7bed6730e8b5a03bffff064e07a09e85666d3f78a0fe3590"
+      }
+    },
+    {
+      "path": "system/bin/nuc-idle-watch",
+      "reason": "Reduce idle CPU preference and use Android standby after 15 minutes without playback or input",
+      "before": "absent",
+      "after": {
+        "mode": 493,
+        "uid": 0,
+        "gid": 2000,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 7549,
+        "sha256": "ff2e793023c2b8926d0220940a7e97760a9470cb51a6bea0c2768abce4f6b3f6"
+      }
+    },
+    {
+      "path": "system/lib64/nuc-stremio/libplayer-hdr12.so",
+      "reason": "Use source transfer for Nuvio 1.2 and restore the player and window on return to SDR",
+      "before": "absent",
+      "after": {
+        "mode": 420,
+        "uid": 0,
+        "gid": 0,
+        "xattrs": {
+          "security.selinux": "753a6f626a6563745f723a73797374656d5f6c69625f66696c653a733000"
+        },
+        "kind": "file",
+        "bytes": 22360,
+        "sha256": "b63ab3b6730b0e674c46ca67b304586ad0f4736dd41929b47f0936bcae57045e"
+      }
+    }
+  ],
+  "unchanged_entries": 19584,
+  "all_other_file_contents_modes_ownership_xattrs_symlinks_preserved": true,
+  "kernel_initrd_recovery_preserved": true,
+  "uefi_bios_gpt_preserved": true
+}

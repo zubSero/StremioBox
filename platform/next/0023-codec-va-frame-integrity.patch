@@ -1,0 +1,104 @@
+--- a/codec2/C2FFMPEGVideoDecodeComponent.cpp
++++ b/codec2/C2FFMPEGVideoDecodeComponent.cpp
+@@ -287,8 +287,10 @@
+ 
+ c2_status_t C2FFMPEGVideoDecodeComponent::sendInputBuffer(
+         C2ReadView *inBuffer, int64_t timestamp) {
++    // drain() passes nullptr. Preserve the size for logging after av_packet_unref.
++    const int packetSize = inBuffer ? static_cast<int>(inBuffer->capacity()) : 0;
+ #if DEBUG_FRAMES
+-    ALOGD("sendInputBuffer: size=%d, ts=%" PRId64, inBuffer->capacity(), timestamp);
++    ALOGD("sendInputBuffer: size=%d, ts=%" PRId64, packetSize, timestamp);
+ #endif
+     if (!mPacket) {
+         mPacket = av_packet_alloc();
+@@ -299,7 +301,7 @@
+     }
+ 
+     mPacket->data = inBuffer ? const_cast<uint8_t *>(inBuffer->data()) : NULL;
+-    mPacket->size = inBuffer ? inBuffer->capacity() : 0;
++    mPacket->size = packetSize;
+     mPacket->pts = timestamp;
+     mPacket->dts = AV_NOPTS_VALUE;
+ 
+@@ -308,7 +310,7 @@
+ 
+     if (err < 0) {
+         ALOGE("sendInputBuffer: failed to send data (%d) to decoder: %s (%08x)",
+-              inBuffer->capacity(), av_err2str(err), err);
++              packetSize, av_err2str(err), err);
+         if (err == AVERROR(EAGAIN)) {
+             // Frames must be read first, notify main decoding loop.
+             ALOGD("sendInputBuffer: returning C2_BAD_STATE");
+@@ -319,6 +321,11 @@
+             C2FFMPEGVideoDecodeComponent::mAV1CanUseHwaccel = false;
+             onReset();
+             return C2_OMITTED;
++        }
++        if (err == AVERROR_INVALIDDATA && packetSize > 0) {
++            // The input was rejected. Tell process() not to wait for an
++            // output with this index, without failing the playback session.
++            return C2_CORRUPTED;
+         }
+         // Otherwise don't send error to client.
+     }
+@@ -1040,8 +1047,11 @@
+         // Make sure that the next buffer output does not still
+         // depend on fragments from the last one decoded.
+         avcodec_flush_buffers(mCtx);
+-        mEOSSignalled = false;
+-    }
++    }
++    // SimpleC2Component has flushed the old work. Never match new frames
++    // against pre-seek indices or count those entries towards output delay.
++    mPendingWorkQueue.clear();
++    mEOSSignalled = false;
+     return C2_OK;
+ }
+ 
+@@ -1234,10 +1244,14 @@
+         while (!inputConsumed || outputAvailable) {
+             if (!inputConsumed) {
+                 err = sendInputBuffer(&rView, work->input.ordinal.frameIndex.peekll());
+-                if (err == C2_OK) {
++                if (err == C2_OK || err == C2_CORRUPTED) {
+                     inputConsumed = true;
+                     outputAvailable = true;
+                     work->input.buffers.clear();
++                    // Still collect delayed pictures belonging to older input.
++                    if (err == C2_CORRUPTED) {
++                        fillEmptyWork(work);
++                    }
+                 } else if (err != C2_BAD_STATE) {
+                     work->workletsProcessed = 1u;
+                     work->result = err;
+@@ -1652,13 +1666,22 @@
+     std::shared_ptr<C2GraphicBlock> block;
+ 
+     auto it = mHeldSurfaces.find(surfaceId);
+-    if (it == mHeldSurfaces.end()) {
+-        LOG_ALWAYS_FATAL("getOutputBufferVAAPI: invalid surface %#x.", surfaceId);
+-    } else if (!it->second) {
+-        LOG_ALWAYS_FATAL("getOutputBufferVAAPI: surface %#x does not have a graphic block.", surfaceId);
+-    }
+-
+-    vaSyncSurface(hwctx->display, surfaceId);
++    if (it == mHeldSurfaces.end() || !it->second) {
++        ALOGE("getOutputBufferVAAPI: missing block for surface %#x, dropping frame", surfaceId);
++        return nullptr;
++    }
++
++    // A valid VA surface ID alone does not mean the decoder completed this
++    // picture. Never hand a partially decoded buffer to the GPU. On failure,
++    // retain the block until FFmpeg releases its last reference. outputFrame()
++    // already handles empty buffers and completes the corresponding C2 work.
++    const VAStatus status = vaSyncSurface(hwctx->display, surfaceId);
++    if (status != VA_STATUS_SUCCESS || (mFrame->flags & AV_FRAME_FLAG_CORRUPT) ||
++            mFrame->decode_error_flags != 0) {
++        ALOGW("getOutputBufferVAAPI: dropping surface %#x: sync=%d flags=%#x decode=%#x",
++              surfaceId, status, mFrame->flags, mFrame->decode_error_flags);
++        return nullptr;
++    }
+     block = std::move(it->second);
+ 
+     return createGraphicBuffer(std::move(block), C2Rect(mFrame->width, mFrame->height));

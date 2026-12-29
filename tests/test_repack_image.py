@@ -47,6 +47,25 @@ class DeltaTests(unittest.TestCase):
 
 
 class SpecTests(unittest.TestCase):
+    def test_home_metadata_requires_one_matching_apk(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            (base / 'Home.apk').write_bytes(b'home')
+            digest = hashlib.sha256(b'home').hexdigest()
+            apk = {'input': 'Home.apk', 'sha256': digest,
+                   'path': 'system/product/app/StremioBoxHome/StremioBoxHome.apk'}
+            path = base / 'spec.json'
+            for changes, meta in [([], digest), ([apk], '0' * 64), ([apk, apk], digest), ([apk], None)]:
+                record = {'changes': changes}
+                if meta:
+                    record['home'] = {'sha256': meta}
+                path.write_text(json.dumps(record), encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    repack_image.load_spec(path, base)
+            record = {'changes': [apk], 'home': {'sha256': digest}}
+            path.write_text(json.dumps(record), encoding='utf-8')
+            self.assertEqual(repack_image.load_spec(path, base)[0], record)
+
     def test_repack_specs_are_consistent(self):
         specs = sorted((ROOT / 'releases').glob('r*-changes.json'))
         self.assertGreaterEqual(len(specs), 2)
